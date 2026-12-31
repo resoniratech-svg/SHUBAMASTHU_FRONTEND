@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LayoutGrid, MapPin, Package, TicketPercent, User } from 'lucide-react';
+import { LayoutGrid, MapPin, Package, User } from 'lucide-react';
 import { useAuth } from '../../../app/providers/AuthProvider';
 import { ROUTES } from '../../../app/router/routePaths';
 import AccountShell from '../../components/AccountShell';
@@ -22,12 +22,6 @@ const OVERVIEW_TILES = [
     subtitle: 'Save addresses for a hassle-free checkout',
     to: ROUTES.ADDRESS_BOOK,
     Icon: MapPin,
-  },
-  {
-    title: 'Coupons',
-    subtitle: 'Manage coupons for additional discounts',
-    to: ROUTES.COUPONS,
-    Icon: TicketPercent,
   },
 ];
 

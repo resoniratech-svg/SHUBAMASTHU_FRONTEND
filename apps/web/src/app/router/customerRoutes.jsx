@@ -40,7 +40,6 @@ import ShippingPolicyPage from '../../customer/pages/Policies/ShippingPolicyPage
 import ReturnPolicyPage from '../../customer/pages/Policies/ReturnPolicyPage';
 import RefundPolicyPage from '../../customer/pages/Policies/RefundPolicyPage';
 import OffersPage from '../../customer/pages/Offers/OffersPage';
-import CouponPage from '../../customer/pages/Offers/CouponPage';
 import NotFoundPage from '../../customer/pages/Misc/NotFoundPage';
 import MaintenancePage from '../../customer/pages/Misc/MaintenancePage';
 import AccessDeniedPage from '../../customer/pages/Misc/AccessDeniedPage';
@@ -72,7 +71,6 @@ export const customerRoutes = [
       { path: ROUTES.ORDER_DETAILS, element: <OrderDetailsPage /> },
       { path: ROUTES.TRACK_ORDER, element: <TrackOrderPage /> },
       { path: ROUTES.OFFERS, element: <OffersPage /> },
-      { path: ROUTES.COUPONS, element: <CouponPage /> },
       { path: ROUTES.SUPPORT.CONTACT, element: <ContactPage /> },
       { path: ROUTES.SUPPORT.HELP, element: <HelpPage /> },
       { path: ROUTES.SUPPORT.FAQ, element: <FAQPage /> },

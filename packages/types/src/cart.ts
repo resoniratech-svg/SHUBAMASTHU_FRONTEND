@@ -11,7 +11,6 @@ export interface CartItem {
 
 export interface Cart {
   items: CartItem[];
-  couponCode?: string | null;
   subtotal: number;
   discount: number;
   shippingFee: number;

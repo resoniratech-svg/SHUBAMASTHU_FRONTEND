@@ -288,8 +288,8 @@ export default function HomePage() {
               Shop Faster with Early Drop Access
             </h2>
             <p style={{ margin: 0, color: 'rgba(255,255,255,0.82)', fontSize: '0.95rem' }}>
-              Track orders live, manage your wishlist across devices, and enjoy app-exclusive
-              festive coupons on iOS and Android.
+              Track orders live, manage your wishlist across devices, and enjoy early access to
+              new seasonal drops on iOS and Android.
             </p>
           </div>
           <div className="flex gap-3 flex-wrap items-center">

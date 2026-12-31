@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState } from 'react';
-import { getDbSnapshot } from '../../services/mockStore';
+import { getDbSnapshot, updateUserProfile } from '../../services/mockStore';
 
 const AUTH_KEY = 'shubamasthu_demo_session';
 
@@ -57,7 +57,9 @@ export function AuthProvider({ children }) {
       },
       updateProfile: (patch) => {
         if (!user) return;
-        persistUser({ ...user, ...patch });
+        const nextUser = { ...user, ...patch };
+        updateUserProfile(user.id, patch);
+        persistUser(nextUser);
       },
       logout: () => persistUser(null),
     }),

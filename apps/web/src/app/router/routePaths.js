@@ -22,7 +22,6 @@ export const ROUTES = {
   ORDER_DETAILS: '/orders/:orderId',
   TRACK_ORDER: '/orders/:orderId/track',
   OFFERS: '/offers',
-  COUPONS: '/coupons',
   AUTH: {
     LOGIN: '/login',
     REGISTER: '/register',
@@ -75,9 +74,7 @@ export const ROUTES = {
     ASSIGN_DELIVERY: '/admin/delivery/assign',
     DELIVERY_STAFF: '/admin/delivery/staff',
     TRACKING: '/admin/delivery/tracking',
-    COUPONS: '/admin/promotions/coupons',
     BANNERS: '/admin/promotions/banners',
-    OFFERS_MANAGEMENT: '/admin/promotions/offers',
     REVIEWS: '/admin/reviews',
     SALES_REPORTS: '/admin/reports/sales',
     INVENTORY_REPORTS: '/admin/reports/inventory',

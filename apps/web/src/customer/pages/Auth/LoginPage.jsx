@@ -9,7 +9,6 @@ import { useToast } from '../../../app/providers/ToastProvider';
 import { ROUTES } from '../../../app/router/routePaths';
 import { getDbSnapshot } from '../../../services/mockStore';
 
-const PROMO_CODE = 'WELCOME10';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginPage() {
@@ -53,15 +52,6 @@ export default function LoginPage() {
   const canContinue = isEmailValid && agreed;
   const otpCode = otp.join('');
   const canVerifyOtp = /^\d{4}$/.test(otpCode);
-
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(PROMO_CODE);
-      showToast(`Coupon ${PROMO_CODE} copied`, 'success');
-    } catch {
-      showToast(`Use code ${PROMO_CODE} at checkout`, 'info');
-    }
-  };
 
   const findCustomerByEmail = (email) =>
     getDbSnapshot().users.find(
@@ -185,35 +175,30 @@ export default function LoginPage() {
       <div className="auth-promo-banner">
         <div className="auth-promo-copy">
           <div className="auth-promo-eyebrow">
-            10%
+            NEW
             <br />
-            OFF
+            EDIT
           </div>
           <div className="auth-promo-sub">
-            ON YOUR 1<sup>ST</sup> ORDER
-            <br />+ EXCITING OFFERS*
+            HANDLOOM SAREES
+            <br />&amp; FESTIVE STYLES
           </div>
-          <button
-            type="button"
-            className="auth-promo-ticket"
-            onClick={handleCopyCode}
-            title="Click to copy coupon code"
-          >
-            <span className="auth-promo-ticket-label">CODE</span>
-            <span className="auth-promo-ticket-code">{PROMO_CODE}</span>
-          </button>
+          <div className="auth-promo-ticket" aria-hidden="true">
+            <span className="auth-promo-ticket-label">SHIPPING</span>
+            <span className="auth-promo-ticket-code">FREE ₹1499+</span>
+          </div>
         </div>
 
         <div className="auth-promo-visual" aria-hidden="true">
           <img src="/images/prod-women-saree.jpg" alt="" />
           <div className="auth-promo-badge">
             <small>UP TO</small>
-            <strong>₹600</strong>
+            <strong>40%</strong>
             <span>OFF</span>
           </div>
         </div>
 
-        <span className="auth-promo-tnc">*T&amp;C Applied | Limited Time Offer</span>
+        <span className="auth-promo-tnc">100% Authentic &middot; 14-Day Easy Returns</span>
       </div>
 
       <div className="myntra-login-body">

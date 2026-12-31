@@ -29,7 +29,6 @@ export interface Order {
   shippingAddress: Address;
   status: OrderStatus;
   paymentId?: string;
-  couponCode?: string | null;
   subtotal: number;
   discount: number;
   shippingFee: number;

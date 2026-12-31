@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
 import {
   BadgePercent,
   Check,
   ChevronLeft,
   ChevronRight,
-  Gift,
   Landmark,
   RotateCcw,
   ShoppingBag,
@@ -18,57 +16,38 @@ import { useCart } from '../../../app/providers/CartProvider';
 import { useToast } from '../../../app/providers/ToastProvider';
 import { useWishlist } from '../../../app/providers/WishlistProvider';
 import { ROUTES } from '../../../app/router/routePaths';
-import Modal from '../../../components/common/Modal';
 import EmptyState from '../../../components/feedback/EmptyState';
-import { listCoupons } from '../../../services/mockStore';
 
 const BAG_OFFERS = [
   {
-    title: '4.5% Instant Discount',
-    desc: 'On Credit Cards EMI on min spend of ₹3,000',
-  },
-  {
-    title: 'Flat 20% Off with SHUBH20',
-    desc: 'Save up to ₹1,200 on orders above ₹2,499',
-  },
-  {
     title: 'Free Insured Delivery',
-    desc: 'Complimentary pan-India shipping above ₹1,499',
+    desc: 'Complimentary pan-India shipping on orders above ₹1,499',
+  },
+  {
+    title: '14-Day Easy Returns',
+    desc: 'Hassle-free doorstep pickup & exchange on eligible items',
   },
 ];
 
 const SIZE_OPTIONS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
-const DONATION_OPTIONS = [10, 20, 50, 100];
-const GIFT_PACK_FEE = 35;
 
 export default function CartPage() {
   const navigate = useNavigate();
   const {
     items,
     summary,
-    couponCode,
     updateQuantity,
     updateItemSize,
     removeItem,
-    applyCoupon,
-    clearCoupon,
   } = useCart();
   const { toggleItem, isWishlisted } = useWishlist();
   const { showToast } = useToast();
-  const { data: coupons = [] } = useQuery({ queryKey: ['coupons'], queryFn: listCoupons });
 
   const [selectedKeys, setSelectedKeys] = useState(() => items.map((i) => i.key));
   const [offerIdx, setOfferIdx] = useState(0);
   const [pincodeOpen, setPincodeOpen] = useState(false);
   const [pincode, setPincode] = useState('');
   const [deliveryEta, setDeliveryEta] = useState('');
-
-  const [couponModalOpen, setCouponModalOpen] = useState(false);
-  const [couponInput, setCouponInput] = useState(couponCode || '');
-
-  const [giftWrap, setGiftWrap] = useState(false);
-  const [donateEnabled, setDonateEnabled] = useState(false);
-  const [donationAmount, setDonationAmount] = useState(10);
 
   const activeSelectedKeys = useMemo(
     () => items.filter((i) => selectedKeys.includes(i.key)).map((i) => i.key),
@@ -85,24 +64,18 @@ export default function CartPage() {
     );
     const saleSubtotal = baseItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
     const mrpDiscount = Math.max(0, totalMrp - saleSubtotal);
-    const couponDiscount = selectedItems.length > 0 ? summary.discount : 0;
     const shippingFee = selectedItems.length > 0 ? summary.shippingFee : 0;
     const tax = selectedItems.length > 0 ? summary.tax : 0;
-    const giftFee = giftWrap && selectedItems.length > 0 ? GIFT_PACK_FEE : 0;
-    const donationFee = donateEnabled && selectedItems.length > 0 ? donationAmount : 0;
     const baseTotal = selectedItems.length > 0 ? summary.total : 0;
     return {
       totalMrp,
       mrpDiscount,
-      couponDiscount,
       shippingFee,
       tax,
-      giftFee,
-      donationFee,
-      total: Math.max(0, baseTotal + giftFee + donationFee),
+      total: Math.max(0, baseTotal),
       itemUnits: baseItems.reduce((s, i) => s + i.quantity, 0),
     };
-  }, [selectedItems, summary, giftWrap, donateEnabled, donationAmount]);
+  }, [selectedItems, summary]);
 
   const toggleSelect = (key) => {
     setSelectedKeys((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
@@ -137,14 +110,6 @@ export default function CartPage() {
     }
     setDeliveryEta(`Delivery between 3–5 business days to ${pincode}`);
     setPincodeOpen(false);
-  };
-
-  const handleApplyCouponSubmit = (e) => {
-    e.preventDefault();
-    if (!couponInput.trim()) return;
-    applyCoupon(couponInput);
-    setCouponModalOpen(false);
-    showToast(`Applied coupon ${couponInput.trim().toUpperCase()}`, 'success');
   };
 
   if (items.length === 0) {
@@ -387,89 +352,14 @@ export default function CartPage() {
 
         <aside className="myntra-bag-right">
           <div className="myntra-bag-section">
-            <div className="myntra-bag-section-title">OFFERS &amp; COUPONS</div>
+            <div className="myntra-bag-section-title">OFFERS</div>
             <Link to={ROUTES.OFFERS} className="myntra-bag-offer-row">
               <span className="flex items-center gap-2">
                 <Tag size={15} />
-                <strong>1 Offer On Your Bag</strong>
+                <strong>View Season Offers</strong>
               </span>
               <ChevronRight size={16} />
             </Link>
-
-            <div className="myntra-bag-coupon-row">
-              <span className="flex items-center gap-2">
-                <Tag size={15} />
-                <strong>
-                  {summary.appliedCoupon ? `${summary.appliedCoupon.code} Applied` : 'Apply Coupons'}
-                </strong>
-              </span>
-              {summary.appliedCoupon ? (
-                <button
-                  type="button"
-                  className="myntra-bag-outline-btn"
-                  onClick={() => {
-                    clearCoupon();
-                    setCouponInput('');
-                    showToast('Coupon removed', 'info');
-                  }}
-                >
-                  REMOVE
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="myntra-bag-outline-btn"
-                  onClick={() => setCouponModalOpen(true)}
-                >
-                  APPLY
-                </button>
-              )}
-            </div>
-          </div>
-
-          <div className="myntra-bag-section">
-            <div className="myntra-bag-section-title">GIFTING &amp; PERSONALISATION</div>
-            <div className="myntra-bag-gift-card">
-              <Gift size={28} strokeWidth={1.6} className="myntra-bag-gift-icon" />
-              <div>
-                <strong>Buying for a loved one?</strong>
-                <span>Gift packaging and personalised message on card, Only for &#8377;{GIFT_PACK_FEE}</span>
-                <button
-                  type="button"
-                  className="myntra-bag-link-btn"
-                  onClick={() => setGiftWrap((v) => !v)}
-                >
-                  {giftWrap ? 'REMOVE GIFT PACKAGE' : 'ADD GIFT PACKAGE'}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="myntra-bag-section">
-            <div className="myntra-bag-section-title">SUPPORT TRANSFORMATIVE SOCIAL WORK IN INDIA</div>
-            <label className="myntra-bag-donate-check">
-              <input
-                type="checkbox"
-                checked={donateEnabled}
-                onChange={(e) => setDonateEnabled(e.target.checked)}
-              />
-              <strong>Donate and make a difference</strong>
-            </label>
-            <div className="myntra-bag-donate-pills">
-              {DONATION_OPTIONS.map((amt) => (
-                <button
-                  key={amt}
-                  type="button"
-                  className={donateEnabled && donationAmount === amt ? 'active' : ''}
-                  onClick={() => {
-                    setDonationAmount(amt);
-                    setDonateEnabled(true);
-                  }}
-                >
-                  &#8377;{amt}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div className="myntra-bag-price-box">
@@ -486,20 +376,6 @@ export default function CartPage() {
               <span className="is-teal">&minus; {formatCurrency(totals.mrpDiscount)}</span>
             </div>
             <div className="myntra-bag-price-row">
-              <span>Coupon Discount</span>
-              {summary.appliedCoupon ? (
-                <span className="is-teal">&minus; {formatCurrency(totals.couponDiscount)}</span>
-              ) : (
-                <button
-                  type="button"
-                  className="myntra-bag-link-btn"
-                  onClick={() => setCouponModalOpen(true)}
-                >
-                  Apply Coupon
-                </button>
-              )}
-            </div>
-            <div className="myntra-bag-price-row">
               <span>Delivery Fee</span>
               <span>
                 {totals.shippingFee === 0 ? (
@@ -513,18 +389,6 @@ export default function CartPage() {
               <span>Estimated GST</span>
               <span>{formatCurrency(totals.tax)}</span>
             </div>
-            {totals.giftFee > 0 ? (
-              <div className="myntra-bag-price-row">
-                <span>Gift Packaging</span>
-                <span>{formatCurrency(totals.giftFee)}</span>
-              </div>
-            ) : null}
-            {totals.donationFee > 0 ? (
-              <div className="myntra-bag-price-row">
-                <span>Social Work Donation</span>
-                <span>{formatCurrency(totals.donationFee)}</span>
-              </div>
-            ) : null}
 
             <div className="myntra-bag-price-total">
               <span>Total Amount</span>
@@ -541,66 +405,13 @@ export default function CartPage() {
               type="button"
               className="auth-continue-btn ready"
               disabled={selectedItems.length === 0}
-              onClick={() =>
-                navigate(ROUTES.CHECKOUT, {
-                  state: { giftFee: totals.giftFee, donationFee: totals.donationFee },
-                })
-              }
+              onClick={() => navigate(ROUTES.CHECKOUT)}
             >
               PLACE ORDER
             </button>
           </div>
         </aside>
       </div>
-
-      <Modal open={couponModalOpen} title="Apply Coupon" onClose={() => setCouponModalOpen(false)}>
-        <form onSubmit={handleApplyCouponSubmit} className="flex gap-2 mb-4">
-          <input
-            type="text"
-            className="auth-rect-input"
-            placeholder="Enter coupon code"
-            value={couponInput}
-            onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-          />
-          <button type="submit" className="btn btn-primary btn-sm">
-            CHECK
-          </button>
-        </form>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          {coupons.map((c) => (
-            <div
-              key={c.code}
-              style={{
-                border: '1px solid #eaeaec',
-                padding: '0.85rem',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                gap: '0.75rem',
-              }}
-            >
-              <div>
-                <strong style={{ display: 'inline-block', padding: '2px 8px', border: '1px dashed var(--color-primary)', color: 'var(--color-primary)', fontSize: 12 }}>
-                  {c.code}
-                </strong>
-                <div className="text-xs text-muted mt-2">{c.description}</div>
-              </div>
-              <button
-                type="button"
-                className="myntra-bag-outline-btn"
-                onClick={() => {
-                  setCouponInput(c.code);
-                  applyCoupon(c.code);
-                  setCouponModalOpen(false);
-                  showToast(`Applied ${c.code}`, 'success');
-                }}
-              >
-                APPLY
-              </button>
-            </div>
-          ))}
-        </div>
-      </Modal>
     </div>
   );
 }

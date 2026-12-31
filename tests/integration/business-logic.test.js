@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  calculateCouponDiscount,
   calculateOrderTotals,
   canTransitionOrderStatus,
   countCartItems,
@@ -33,19 +32,6 @@ describe('@shubamasthu/business-logic', () => {
     });
     expect(totals.shippingFee).toBe(99);
     expect(totals.total).toBe(1044);
-  });
-
-  it('caps percentage coupon discount at maxDiscountAmount', () => {
-    const coupon = {
-      code: 'SHUBH20',
-      type: 'percentage',
-      value: 20,
-      minOrderAmount: 2499,
-      maxDiscountAmount: 1200,
-    };
-    expect(calculateCouponDiscount(1000, coupon)).toBe(0);
-    expect(calculateCouponDiscount(3000, coupon)).toBe(600);
-    expect(calculateCouponDiscount(10000, coupon)).toBe(1200);
   });
 
   it('merges duplicate cart items respecting maxStock', () => {

@@ -50,7 +50,6 @@ const GROUPS = [
   {
     label: 'Growth & System',
     links: [
-      { to: ROUTES.ADMIN.COUPONS, label: 'Coupons', icon: Tag },
       { to: ROUTES.ADMIN.BANNERS, label: 'Banners', icon: Tag },
       { to: ROUTES.ADMIN.REVIEWS, label: 'Reviews', icon: MessageSquare },
       { to: ROUTES.ADMIN.SALES_REPORTS, label: 'Sales Reports', icon: BarChart3 },
@@ -69,12 +68,21 @@ const GROUPS = [
 export default function AdminSidebar({ onNavigate }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <NavLink to={ROUTES.ADMIN.DASHBOARD} className="brand-link" onClick={onNavigate}>
-        <img src="/logo.svg" alt="" width="28" height="28" style={{ borderRadius: 6 }} />
-        <span>
-          SHUBAMASTHU
-          <small style={{ color: '#b7afa5' }}>ADMIN CONSOLE</small>
+      <NavLink
+        to={ROUTES.ADMIN.DASHBOARD}
+        className="brand-link"
+        onClick={onNavigate}
+        style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.35rem' }}
+      >
+        <span className="brand-logo-stack" style={{ display: 'inline-flex' }}>
+          <img
+            src="/shubamasthu_logo.png"
+            alt="SHUBAMASTHU Shopping Mall"
+            style={{ height: 52, width: 'auto', objectFit: 'contain', display: 'block' }}
+          />
+          <span className="brand-logo-sub brand-logo-sub--light">GDK</span>
         </span>
+        <small style={{ color: '#b7afa5', marginTop: 0 }}>ADMIN CONSOLE</small>
       </NavLink>
       {GROUPS.map((group) => (
         <div key={group.label}>

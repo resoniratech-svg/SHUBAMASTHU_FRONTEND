@@ -8,9 +8,13 @@ export default function CustomerFooter() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <Link to={ROUTES.HOME} className="brand-link" style={{ color: '#f5c976', marginBottom: '0.75rem' }}>
-              <img src="/logo.svg" alt="" width="30" height="30" style={{ borderRadius: 6 }} />
-              <span>SHUBAMASTHU</span>
+            <Link to={ROUTES.HOME} className="brand-link brand-logo-stack" style={{ marginBottom: '0.75rem' }} aria-label="SHUBAMASTHU GDK Home">
+              <img
+                src="/shubamasthu_logo.png"
+                alt="SHUBAMASTHU Shopping Mall"
+                style={{ height: 68, width: 'auto', objectFit: 'contain', display: 'block' }}
+              />
+              <span className="brand-logo-sub brand-logo-sub--light brand-logo-sub--footer">GDK</span>
             </Link>
             <p style={{ fontSize: '0.85rem', lineHeight: 1.6, color: '#c8c0b6', maxWidth: 280 }}>
               Contemporary Indian clothing, handloom sarees, tailored menswear, and organic kids
@@ -32,7 +36,7 @@ export default function CustomerFooter() {
               <li><Link to="/category/ethnic-wear">Ethnic Wear</Link></li>
               <li><Link to="/category/western-wear">Western Wear</Link></li>
               <li><Link to="/category/occasion-wear">Occasion Wear</Link></li>
-              <li><Link to={ROUTES.OFFERS}>Offers &amp; Coupons</Link></li>
+              <li><Link to={ROUTES.OFFERS}>Offers</Link></li>
             </ul>
           </div>
 

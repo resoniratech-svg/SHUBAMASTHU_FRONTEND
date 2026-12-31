@@ -29,9 +29,7 @@ import DeliveryPage from '../../admin/pages/Delivery/DeliveryPage';
 import AssignDeliveryPage from '../../admin/pages/Delivery/AssignDeliveryPage';
 import DeliveryStaffPage from '../../admin/pages/Delivery/DeliveryStaffPage';
 import TrackingPage from '../../admin/pages/Delivery/TrackingPage';
-import CouponsPage from '../../admin/pages/Promotions/CouponsPage';
 import BannersPage from '../../admin/pages/Promotions/BannersPage';
-import OffersManagementPage from '../../admin/pages/Promotions/OffersManagementPage';
 import ReviewsManagementPage from '../../admin/pages/Reviews/ReviewsManagementPage';
 import SalesReportsPage from '../../admin/pages/Reports/SalesReportsPage';
 import InventoryReportsPage from '../../admin/pages/Reports/InventoryReportsPage';
@@ -81,9 +79,7 @@ export const adminRoutes = [
       { path: ROUTES.ADMIN.ASSIGN_DELIVERY, element: <AssignDeliveryPage /> },
       { path: ROUTES.ADMIN.DELIVERY_STAFF, element: <DeliveryStaffPage /> },
       { path: ROUTES.ADMIN.TRACKING, element: <TrackingPage /> },
-      { path: ROUTES.ADMIN.COUPONS, element: <CouponsPage /> },
       { path: ROUTES.ADMIN.BANNERS, element: <BannersPage /> },
-      { path: ROUTES.ADMIN.OFFERS_MANAGEMENT, element: <OffersManagementPage /> },
       { path: ROUTES.ADMIN.REVIEWS, element: <ReviewsManagementPage /> },
       { path: ROUTES.ADMIN.SALES_REPORTS, element: <SalesReportsPage /> },
       { path: ROUTES.ADMIN.INVENTORY_REPORTS, element: <InventoryReportsPage /> },

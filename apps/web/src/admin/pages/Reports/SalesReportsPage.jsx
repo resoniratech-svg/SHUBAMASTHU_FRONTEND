@@ -5,7 +5,10 @@ export default function SalesReportsPage() {
   const db = getDbSnapshot();
   const revenue = db.orders.reduce((s, o) => s + Number(o.total || 0), 0);
   const avgOrder = db.orders.length ? revenue / db.orders.length : 0;
-  const totalDiscount = db.orders.reduce((s, o) => s + Number(o.discount || 0), 0);
+  const unitsSold = db.orders.reduce(
+    (s, o) => s + (o.items || []).reduce((itemSum, item) => itemSum + Number(item.quantity || 0), 0),
+    0,
+  );
 
   return (
     <div className="page-shell">
@@ -17,7 +20,7 @@ export default function SalesReportsPage() {
         <div className="kpi-card"><span className="text-xs text-muted fw-700">GROSS REVENUE</span><span className="kpi-value">{formatCurrency(revenue)}</span></div>
         <div className="kpi-card"><span className="text-xs text-muted fw-700">ORDERS</span><span className="kpi-value">{db.orders.length}</span></div>
         <div className="kpi-card"><span className="text-xs text-muted fw-700">AVG ORDER VALUE</span><span className="kpi-value">{formatCurrency(avgOrder)}</span></div>
-        <div className="kpi-card"><span className="text-xs text-muted fw-700">COUPON DISCOUNTS</span><span className="kpi-value">{formatCurrency(totalDiscount)}</span></div>
+        <div className="kpi-card"><span className="text-xs text-muted fw-700">UNITS SOLD</span><span className="kpi-value">{unitsSold}</span></div>
       </div>
     </div>
   );

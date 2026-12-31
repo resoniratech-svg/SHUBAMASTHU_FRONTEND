@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MapPin, CreditCard, ShieldCheck, CheckCircle2, Plus } from 'lucide-react';
@@ -22,13 +22,9 @@ const PAYMENT_METHODS = [
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
-  const location = useLocation();
   const { user } = useAuth();
-  const { items, summary, couponCode, clearCart } = useCart();
+  const { items, summary, clearCart } = useCart();
   const { showToast } = useToast();
-  const giftFee = Number(location.state?.giftFee || 0);
-  const donationFee = Number(location.state?.donationFee || 0);
-  const grandTotal = summary.total + giftFee + donationFee;
 
   const [addresses, setAddresses] = useState(listAddresses);
   const [selectedAddressId, setSelectedAddressId] = useState(() => {
@@ -84,7 +80,6 @@ export default function CheckoutPage() {
         items,
         shippingAddress,
         paymentMethod,
-        couponCode,
       });
       clearCart();
       setSubmitting(false);
@@ -242,10 +237,6 @@ export default function CheckoutPage() {
             <span>{formatCurrency(summary.subtotal)}</span>
           </div>
           <div className="summary-row">
-            <span className="text-muted">Discount</span>
-            <span className="text-success">&minus;{formatCurrency(summary.discount)}</span>
-          </div>
-          <div className="summary-row">
             <span className="text-muted">Shipping</span>
             <span>{summary.shippingFee === 0 ? <strong className="text-success">FREE</strong> : formatCurrency(summary.shippingFee)}</span>
           </div>
@@ -253,21 +244,9 @@ export default function CheckoutPage() {
             <span className="text-muted">GST</span>
             <span>{formatCurrency(summary.tax)}</span>
           </div>
-          {giftFee > 0 ? (
-            <div className="summary-row">
-              <span className="text-muted">Gift Packaging</span>
-              <span>{formatCurrency(giftFee)}</span>
-            </div>
-          ) : null}
-          {donationFee > 0 ? (
-            <div className="summary-row">
-              <span className="text-muted">Social Work Donation</span>
-              <span>{formatCurrency(donationFee)}</span>
-            </div>
-          ) : null}
           <div className="summary-total">
             <span>Total Payable</span>
-            <span>{formatCurrency(grandTotal)}</span>
+            <span>{formatCurrency(summary.total)}</span>
           </div>
 
           <button

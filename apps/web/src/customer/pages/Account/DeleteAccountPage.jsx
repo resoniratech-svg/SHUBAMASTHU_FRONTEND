@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Gift, Heart, PackageX, ShoppingBag } from 'lucide-react';
+import { Heart, PackageX, ShoppingBag, Sparkles } from 'lucide-react';
 import { useAuth } from '../../../app/providers/AuthProvider';
 import { useToast } from '../../../app/providers/ToastProvider';
 import { ROUTES } from '../../../app/router/routePaths';
@@ -53,7 +53,7 @@ export default function DeleteAccountPage() {
               <div>
                 <strong>You&apos;ll lose your benefits</strong>
                 <p>
-                  Your order history, saved addresses, coupons and account preferences will be
+                  Your order history, saved addresses and account preferences will be
                   permanently removed,{' '}
                   <Link to={ROUTES.SUPPORT.HELP}>Know more.</Link>
                 </p>
@@ -74,7 +74,7 @@ export default function DeleteAccountPage() {
 
               <div className="myntra-del-split-col">
                 <div className="myntra-del-art-circle is-rose" aria-hidden="true">
-                  <Gift size={24} strokeWidth={1.6} />
+                  <Sparkles size={24} strokeWidth={1.6} />
                 </div>
                 <strong>Welcome offers won&apos;t repeat</strong>
                 <p>

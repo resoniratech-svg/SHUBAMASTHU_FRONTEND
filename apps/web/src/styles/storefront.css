@@ -58,6 +58,93 @@
   margin-top: -2px;
 }
 
+.brand-logo-stack {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  line-height: 1;
+}
+
+.brand-logo-img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-logo-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: -5px;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  line-height: 1;
+  color: #900108;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-logo-sub::before,
+.brand-logo-sub::after {
+  content: '';
+  width: 11px;
+  height: 1px;
+  background: #c57303;
+  opacity: 0.85;
+}
+
+.brand-logo-sub::after {
+  margin-left: -0.26em;
+}
+
+.brand-logo-sub--light {
+  color: #f5c976;
+}
+
+.brand-logo-sub--light::before,
+.brand-logo-sub--light::after {
+  background: #f5c976;
+  opacity: 0.65;
+}
+
+.brand-logo-sub--footer {
+  margin-top: -7px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+.brand-logo-sub--footer::before,
+.brand-logo-sub--footer::after {
+  width: 14px;
+}
+
+.brand-logo-sub--footer::after {
+  margin-left: -0.3em;
+}
+
+.brand-logo-img--drawer {
+  height: 44px;
+}
+
+.brand-logo-sub--drawer {
+  margin-top: -4px;
+  font-size: 8.5px;
+  letter-spacing: 0.24em;
+}
+
+.brand-logo-sub--drawer::before,
+.brand-logo-sub--drawer::after {
+  width: 9px;
+}
+
+.brand-logo-sub--drawer::after {
+  margin-left: -0.24em;
+}
+
 /* Desktop Main Nav & Mega Menu */
 .desktop-nav {
   display: flex;
@@ -857,6 +944,33 @@
   margin: 14px 0 20px;
   font-size: 12.5px;
   color: #535766;
+}
+
+.profile-otp-panel {
+  margin-top: 0.25rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #eaeaec;
+  border-left: 3px solid var(--color-primary);
+  background: #fafafa;
+}
+
+.profile-otp-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #282c3f;
+}
+
+.profile-otp-panel .auth-otp-sub {
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+.profile-otp-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .auth-email-form {
@@ -3061,8 +3175,7 @@
 }
 
 .myntra-bag-check-label input,
-.myntra-bag-item-check,
-.myntra-bag-donate-check input {
+.myntra-bag-item-check {
   width: 16px;
   height: 16px;
   accent-color: var(--color-primary);
@@ -3266,44 +3379,6 @@
   margin-bottom: 10px;
 }
 
-.myntra-bag-coupon-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
-  color: #282c3f;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #f0f0f2;
-}
-
-.myntra-bag-gift-card {
-  display: flex;
-  gap: 12px;
-  padding: 14px;
-  background: #fff1f2;
-  border-radius: 4px;
-}
-
-.myntra-bag-gift-icon {
-  color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.myntra-bag-gift-card strong {
-  display: block;
-  font-size: 13px;
-  color: #282c3f;
-}
-
-.myntra-bag-gift-card span {
-  display: block;
-  font-size: 12px;
-  color: #535766;
-  margin: 2px 0 8px;
-  line-height: 1.35;
-}
-
 .myntra-bag-link-btn {
   border: none;
   background: transparent;
@@ -3312,39 +3387,6 @@
   font-weight: 700;
   color: var(--color-primary);
   cursor: pointer;
-}
-
-.myntra-bag-donate-check {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: #282c3f;
-  cursor: pointer;
-  margin-bottom: 10px;
-}
-
-.myntra-bag-donate-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.myntra-bag-donate-pills button {
-  padding: 6px 14px;
-  border: 1px solid #d4d5d9;
-  border-radius: 999px;
-  background: var(--color-white);
-  color: #282c3f;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.myntra-bag-donate-pills button.active {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  background: var(--color-primary-light);
 }
 
 .myntra-bag-price-box {
@@ -3387,244 +3429,6 @@
 .myntra-bag-disclaimer a {
   color: var(--color-primary);
   font-weight: 700;
-}
-
-/* My Coupons Ticket Grid */
-.myntra-coupons-sortbar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid #eaeaec;
-}
-
-.myntra-coupons-sortlabel {
-  font-size: 13px;
-  font-weight: 700;
-  color: #282c3f;
-}
-
-.myntra-coupons-pills {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.myntra-coupons-pills button {
-  padding: 6px 16px;
-  border: 1px solid #d4d5d9;
-  border-radius: 999px;
-  background: var(--color-white);
-  color: #282c3f;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
-}
-
-.myntra-coupons-pills button:hover {
-  border-color: #282c3f;
-}
-
-.myntra-coupons-pills button.active {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  font-weight: 700;
-}
-
-.myntra-coupons-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.myntra-coupon-card {
-  display: flex;
-  align-items: stretch;
-  border: 1px solid #eaeaec;
-  background: var(--color-white);
-  min-height: 156px;
-  box-shadow: 0 1px 4px rgba(40, 44, 63, 0.04);
-}
-
-.myntra-coupon-thumb {
-  width: 118px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.myntra-coupon-thumb img {
-  width: 90px;
-  height: 90px;
-  object-fit: cover;
-  object-position: top;
-}
-
-.myntra-coupon-tear {
-  position: relative;
-  width: 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-  color: #94969f;
-  padding-top: 6px;
-}
-
-.myntra-coupon-tear::before {
-  content: '';
-  position: absolute;
-  top: 22px;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  border-left: 1px dashed #d4d5d9;
-}
-
-.myntra-coupon-body {
-  flex: 1;
-  min-width: 0;
-  padding: 14px 16px 14px 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.myntra-coupon-title {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-  color: #282c3f;
-  line-height: 1.3;
-}
-
-.myntra-coupon-condition {
-  margin: 3px 0 0;
-  font-size: 12px;
-  color: #94969f;
-  line-height: 1.35;
-}
-
-.myntra-coupon-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.myntra-coupon-code-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #535766;
-}
-
-.myntra-coupon-code-row strong {
-  color: #282c3f;
-  font-weight: 600;
-}
-
-.myntra-coupon-copy {
-  border: none;
-  background: transparent;
-  padding: 2px;
-  color: #535766;
-  display: inline-flex;
-  align-items: center;
-  cursor: pointer;
-}
-
-.myntra-coupon-copy:hover {
-  color: var(--color-primary);
-}
-
-.myntra-coupon-expiry {
-  font-size: 11.5px;
-  color: #535766;
-}
-
-.myntra-coupon-expiry.is-soon strong {
-  color: var(--color-error);
-}
-
-.myntra-coupon-link {
-  margin-top: 6px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
-.myntra-coupon-link:hover {
-  text-decoration: underline;
-}
-
-.myntra-coupons-pagination {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #eaeaec;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.myntra-coupons-pageinfo {
-  font-size: 12.5px;
-  color: #94969f;
-}
-
-.myntra-coupons-pagenums {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.myntra-coupons-pagenums button {
-  min-width: 28px;
-  height: 28px;
-  padding: 0 6px;
-  border: none;
-  border-radius: 2px;
-  background: transparent;
-  color: #282c3f;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.myntra-coupons-pagenums button.active {
-  background: #282c3f;
-  color: #fff;
-}
-
-.myntra-coupons-next {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 7px 16px;
-  border: 1px solid #d4d5d9;
-  border-radius: 2px;
-  background: var(--color-white);
-  color: #282c3f;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.myntra-coupons-next:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
 }
 
 /* Saved Addresses */

@@ -3,7 +3,6 @@ import {
   DEMO_AUDIT_LOGS,
   DEMO_BANNERS,
   DEMO_CATEGORIES,
-  DEMO_COUPONS,
   DEMO_DELIVERY_STAFF,
   DEMO_MEGA_MENU,
   DEMO_NOTIFICATIONS,
@@ -14,7 +13,7 @@ import {
   DEMO_USERS,
   createApiClient,
 } from '@shubamasthu/api-client';
-import { calculateCouponDiscount, calculateOrderTotals } from '@shubamasthu/business-logic';
+import { calculateOrderTotals } from '@shubamasthu/business-logic';
 
 /**
  * Isolated Mock API Adapter for SHUBAMASTHU_FRONTEND.
@@ -29,14 +28,13 @@ export const liveApiClient = createApiClient({
   getAuthToken: () => sessionStorage.getItem('shubamasthu_token'),
 });
 
-const STORE_KEY = 'shubamasthu_mock_db_v4';
+const STORE_KEY = 'shubamasthu_mock_db_v5';
 
 function createInitialDb() {
   return {
     products: DEMO_PRODUCTS,
     categories: DEMO_CATEGORIES,
     banners: DEMO_BANNERS,
-    coupons: DEMO_COUPONS,
     reviews: DEMO_REVIEWS,
     users: DEMO_USERS,
     addresses: DEMO_ADDRESSES,
@@ -367,10 +365,6 @@ export async function listBanners() {
     .sort((a, b) => a.displayOrder - b.displayOrder);
 }
 
-export async function listCoupons() {
-  return readDb().coupons.filter((c) => c.isActive);
-}
-
 export async function getReviewsByProduct(productId) {
   return readDb().reviews.filter((r) => r.productId === productId);
 }
@@ -447,29 +441,15 @@ export function checkPincodeServiceability(pincode) {
 }
 
 // ---------------------------------------------------------------------------
-// Cart Pricing & Coupons
+// Cart Pricing
 // ---------------------------------------------------------------------------
-export function computeCartSummary(items, couponCode) {
-  const db = readDb();
-  const normalizedCode = (couponCode || '').trim().toUpperCase();
-  const coupon = normalizedCode
-    ? db.coupons.find((c) => c.code.toUpperCase() === normalizedCode && c.isActive)
-    : null;
-  const subtotal = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
-  const discount = calculateCouponDiscount(subtotal, coupon);
-  const totals = calculateOrderTotals(items, {
-    discountAmount: discount,
+export function computeCartSummary(items) {
+  return calculateOrderTotals(items, {
+    discountAmount: 0,
     freeShippingThreshold: 1499,
     flatShippingFee: 99,
     taxRate: 0.05,
   });
-  let couponError = null;
-  if (normalizedCode && !coupon) {
-    couponError = 'Invalid or expired coupon code.';
-  } else if (coupon && subtotal < coupon.minOrderAmount) {
-    couponError = `Minimum order of ₹${coupon.minOrderAmount.toLocaleString('en-IN')} required for ${coupon.code}.`;
-  }
-  return { ...totals, appliedCoupon: coupon && discount > 0 ? coupon : null, couponError };
 }
 
 // ---------------------------------------------------------------------------
@@ -524,9 +504,9 @@ export function getOrderById(orderId) {
   return readDb().orders.find((o) => o.id === orderId || o.orderNumber === orderId) || null;
 }
 
-export function createDemoOrder({ userId, items, shippingAddress, paymentMethod, couponCode }) {
+export function createDemoOrder({ userId, items, shippingAddress, paymentMethod }) {
   const db = readDb();
-  const summary = computeCartSummary(items, couponCode);
+  const summary = computeCartSummary(items);
   const now = new Date().toISOString();
   const orderId = `ord-${Date.now()}`;
   const orderNumber = `SHB-2026-${String(Math.floor(1000 + Math.random() * 8999))}`;
@@ -550,7 +530,6 @@ export function createDemoOrder({ userId, items, shippingAddress, paymentMethod,
     status: 'confirmed',
     paymentId,
     paymentMethod,
-    couponCode: summary.appliedCoupon?.code || null,
     subtotal: summary.subtotal,
     discount: summary.discount,
     shippingFee: summary.shippingFee,
@@ -682,19 +661,6 @@ export function upsertCategory(category, actor = 'Admin') {
   return db.categories;
 }
 
-export function upsertCoupon(coupon, actor = 'Admin') {
-  const db = readDb();
-  const normalized = { ...coupon, code: coupon.code.toUpperCase() };
-  if (db.coupons.some((c) => c.code === normalized.code)) {
-    db.coupons = db.coupons.map((c) => (c.code === normalized.code ? { ...c, ...normalized } : c));
-  } else {
-    db.coupons = [{ ...normalized, isActive: true }, ...db.coupons];
-  }
-  writeDb(db);
-  addAuditLog(actor, 'Saved coupon', normalized.code);
-  return db.coupons;
-}
-
 export function submitSupportTicket(ticket) {
   const db = readDb();
   const created = {
@@ -726,22 +692,6 @@ export function toggleCategoryActive(id, actor = 'Admin') {
   writeDb(db);
   addAuditLog(actor, 'Toggled category status', id);
   return db.categories;
-}
-
-export function toggleCouponActive(code, actor = 'Admin') {
-  const db = readDb();
-  db.coupons = db.coupons.map((c) => (c.code === code ? { ...c, isActive: !c.isActive } : c));
-  writeDb(db);
-  addAuditLog(actor, 'Toggled coupon', code);
-  return db.coupons;
-}
-
-export function deleteCoupon(code, actor = 'Admin') {
-  const db = readDb();
-  db.coupons = db.coupons.filter((c) => c.code !== code);
-  writeDb(db);
-  addAuditLog(actor, 'Deleted coupon', code);
-  return db.coupons;
 }
 
 export function upsertBanner(banner, actor = 'Admin') {
@@ -992,4 +942,21 @@ export function markAllNotificationsRead() {
   db.notifications = db.notifications.map((n) => ({ ...n, read: true }));
   writeDb(db);
   return db.notifications;
+}
+
+export function updateUserProfile(userId, patch) {
+  if (!userId) return null;
+  const db = readDb();
+  let updated = null;
+  db.users = (db.users || []).map((u) => {
+    if (u.id === userId) {
+      updated = { ...u, ...patch };
+      return updated;
+    }
+    return u;
+  });
+  if (updated) {
+    writeDb(db);
+  }
+  return updated;
 }

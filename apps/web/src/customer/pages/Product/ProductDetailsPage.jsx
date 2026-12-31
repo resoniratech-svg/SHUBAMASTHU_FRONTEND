@@ -419,7 +419,7 @@ export default function ProductDetailsPage() {
                 BEST OFFERS <Tag size={15} />
               </div>
               <p className="myntra-pdp-offer-text" style={{ marginBottom: 0 }}>
-                Use code <strong>SHUBH20</strong> for 20% off above &#8377;2,499
+                Complimentary insured delivery on orders above &#8377;1,499
               </p>
             </div>
 

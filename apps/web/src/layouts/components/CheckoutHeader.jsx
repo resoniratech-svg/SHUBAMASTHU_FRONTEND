@@ -13,12 +13,13 @@ export default function CheckoutHeader({ activeStep = 'bag' }) {
   return (
     <header className="checkout-top-header">
       <div className="container checkout-top-inner">
-        <Link to={ROUTES.HOME} className="brand-link" aria-label="SHUBAMASTHU Home">
-          <img src="/logo.svg" alt="" width="34" height="34" style={{ borderRadius: 8 }} />
-          <span>
-            SHUBAMASTHU
-            <small>CRAFT &amp; COUTURE</small>
-          </span>
+        <Link to={ROUTES.HOME} className="brand-link brand-logo-stack" aria-label="SHUBAMASTHU GDK Home">
+          <img
+            src="/shubamasthu_logo.png"
+            alt="SHUBAMASTHU Shopping Mall"
+            className="brand-logo-img"
+          />
+          <span className="brand-logo-sub">GDK</span>
         </Link>
 
         <nav className="checkout-stepper" aria-label="Checkout progress">

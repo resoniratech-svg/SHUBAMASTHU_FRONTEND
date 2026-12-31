@@ -16,11 +16,6 @@ export default function AccountSidebar() {
       </div>
 
       <div className="myntra-sidebar-group">
-        <div className="myntra-sidebar-heading">CREDITS</div>
-        <NavLink to={ROUTES.COUPONS}>Coupons</NavLink>
-      </div>
-
-      <div className="myntra-sidebar-group">
         <div className="myntra-sidebar-heading">ACCOUNT</div>
         <NavLink to={ROUTES.PROFILE}>Profile</NavLink>
         <NavLink to={ROUTES.ADDRESS_BOOK}>Addresses</NavLink>

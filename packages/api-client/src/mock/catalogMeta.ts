@@ -31,18 +31,6 @@ export interface HeroBanner {
   endDate?: string;
 }
 
-export interface DemoCoupon {
-  code: string;
-  title: string;
-  description: string;
-  type: 'percentage' | 'fixed';
-  value: number;
-  minOrderAmount: number;
-  maxDiscountAmount?: number;
-  expiresAt: string;
-  isActive: boolean;
-}
-
 export const DEMO_MEGA_MENU: MegaMenuCategory[] = [
   {
     id: 'men',
@@ -230,41 +218,6 @@ export const DEMO_BANNERS: HeroBanner[] = [
     desktopImage: '/images/prod-women-saree.jpg',
     mobileImage: '/images/prod-women-saree.jpg',
     displayOrder: 3,
-    isActive: true,
-  },
-];
-
-export const DEMO_COUPONS: DemoCoupon[] = [
-  {
-    code: 'SHUBH20',
-    title: 'Flat 20% Off',
-    description: 'Save 20% up to ₹1,200 on clothing orders above ₹2,499.',
-    type: 'percentage',
-    value: 20,
-    minOrderAmount: 2499,
-    maxDiscountAmount: 1200,
-    expiresAt: '2027-03-31',
-    isActive: true,
-  },
-  {
-    code: 'FESTIVE500',
-    title: '₹500 Off Festive Edit',
-    description: 'Flat ₹500 off on orders above ₹3,999 across ethnic wear.',
-    type: 'fixed',
-    value: 500,
-    minOrderAmount: 3999,
-    expiresAt: '2027-02-28',
-    isActive: true,
-  },
-  {
-    code: 'WELCOME10',
-    title: '10% Off First Order',
-    description: 'Welcome benefit: 10% off up to ₹600 on orders above ₹999.',
-    type: 'percentage',
-    value: 10,
-    minOrderAmount: 999,
-    maxDiscountAmount: 600,
-    expiresAt: '2027-12-31',
     isActive: true,
   },
 ];

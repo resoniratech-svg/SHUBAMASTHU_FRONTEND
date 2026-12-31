@@ -113,32 +113,24 @@ const TOPIC_DATA = [
     tone: 'is-amber',
     Icon: BadgePercent,
     description:
-      'For bank and coupon offers you can refer to the shopping bag and Coupons page. Discounts apply directly to eligible orders based on minimum spend rules.',
+      'Explore seasonal markdowns and value finds directly on the Offers page. All eligible discounts are already reflected on product prices.',
     showOrdersLink: true,
     faqs: [
       {
         q: 'What are the Current Offers? Where can I find them?',
-        a: 'Visit the Coupons page under Account or the Offers page to copy active codes like SHUBH20, FESTIVE500, and WELCOME10.',
+        a: 'Visit the Offers page from the top menu to browse discounted styles across ethnic wear, western wear, and kids apparel.',
       },
       {
-        q: 'What is Instant Cashback?',
-        a: 'Instant discounts and bank offers are deducted directly on the Bag/Payment screen when eligibility criteria are met.',
-      },
-      {
-        q: 'How does offer recovery happen on returns?',
-        a: 'If a partial return brings your order below a coupon’s minimum spend, the discount is adjusted proportionately in your refund.',
+        q: 'How are discounts applied?',
+        a: 'All seasonal markdowns and MRP discounts are automatically reflected on product pages and in your shopping bag.',
       },
       {
         q: 'Why am I not getting a full refund?',
-        a: 'Check whether a coupon discount, shipping fee, or gift packaging charge applied to your original order.',
+        a: 'Check whether a shipping fee applied to your original order.',
       },
       {
-        q: 'How do I apply Coupons?',
-        a: 'On the Shopping Bag page, click Apply Coupons → APPLY, pick or paste your coupon code, and tap APPLY.',
-      },
-      {
-        q: 'Why am I not able to apply a Coupon?',
-        a: 'Verify that your selected bag items meet the coupon’s minimum order amount and that the code has not expired.',
+        q: 'Do I qualify for free delivery?',
+        a: 'Complimentary pan-India insured delivery applies automatically on orders above ₹1,499.',
       },
     ],
   },

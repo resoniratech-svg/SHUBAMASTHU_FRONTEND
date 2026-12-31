@@ -11,7 +11,7 @@ import HeaderSearch from './HeaderSearch';
 
 export default function CustomerHeader({ hideProfile = false, hideAnnouncement = false }) {
   const navigate = useNavigate();
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const { itemCount } = useCart();
   const { items: wishlistItems } = useWishlist();
   const [profileOpen, setProfileOpen] = useState(false);
@@ -67,8 +67,7 @@ export default function CustomerHeader({ hideProfile = false, hideAnnouncement =
     <>
       {!hideAnnouncement ? (
         <div className="announcement-bar">
-          Complimentary Pan-India Shipping on orders above <strong>₹1,499</strong> &middot; Use code{' '}
-          <strong>SHUBH20</strong> for 20% off
+          Complimentary Pan-India Shipping on orders above <strong>₹1,499</strong> &middot; 14-Day Easy Returns
         </div>
       ) : null}
       <header className="site-header">
@@ -82,12 +81,13 @@ export default function CustomerHeader({ hideProfile = false, hideAnnouncement =
             >
               <Menu size={22} />
             </button>
-            <Link to={ROUTES.HOME} className="brand-link" aria-label="SHUBAMASTHU Home">
-              <img src="/logo.svg" alt="" width="34" height="34" style={{ borderRadius: 8 }} />
-              <span>
-                SHUBAMASTHU
-                <small>CRAFT &amp; COUTURE</small>
-              </span>
+            <Link to={ROUTES.HOME} className="brand-link brand-logo-stack" aria-label="SHUBAMASTHU GDK Home">
+              <img
+                src="/shubamasthu_logo.png"
+                alt="SHUBAMASTHU Shopping Mall"
+                className="brand-logo-img"
+              />
+              <span className="brand-logo-sub">GDK</span>
             </Link>
           </div>
 
@@ -148,20 +148,11 @@ export default function CustomerHeader({ hideProfile = false, hideAnnouncement =
                       <Link to={ROUTES.WISHLIST} role="menuitem" onClick={() => setProfileOpen(false)}>
                         Wishlist
                       </Link>
-                      <Link to={ROUTES.OFFERS} role="menuitem" onClick={() => setProfileOpen(false)}>
-                        Gift Cards
+                      <Link to={ROUTES.ADDRESS_BOOK} role="menuitem" onClick={() => setProfileOpen(false)}>
+                        Saved Addresses
                       </Link>
                       <Link to={ROUTES.SUPPORT.CONTACT} role="menuitem" onClick={() => setProfileOpen(false)}>
                         Contact Us
-                      </Link>
-                    </div>
-
-                    <div className="profile-dropdown-group">
-                      <Link to={ROUTES.COUPONS} role="menuitem" onClick={() => setProfileOpen(false)}>
-                        Coupons
-                      </Link>
-                      <Link to={ROUTES.ADDRESS_BOOK} role="menuitem" onClick={() => setProfileOpen(false)}>
-                        Saved Addresses
                       </Link>
                     </div>
 
@@ -170,15 +161,6 @@ export default function CustomerHeader({ hideProfile = false, hideAnnouncement =
                         <Link to={ROUTES.PROFILE} role="menuitem" onClick={() => setProfileOpen(false)}>
                           Edit Profile
                         </Link>
-                        {isAdmin ? (
-                          <Link
-                            to={ROUTES.ADMIN.DASHBOARD}
-                            role="menuitem"
-                            onClick={() => setProfileOpen(false)}
-                          >
-                            Admin Console
-                          </Link>
-                        ) : null}
                         <button
                           type="button"
                           role="menuitem"
@@ -222,7 +204,14 @@ export default function CustomerHeader({ hideProfile = false, hideAnnouncement =
         <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)}>
           <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <span className="brand-link">SHUBAMASTHU</span>
+              <span className="brand-link brand-logo-stack">
+                <img
+                  src="/shubamasthu_logo.png"
+                  alt="SHUBAMASTHU"
+                  className="brand-logo-img brand-logo-img--drawer"
+                />
+                <span className="brand-logo-sub brand-logo-sub--drawer">GDK</span>
+              </span>
               <button
                 type="button"
                 className="icon-btn"
@@ -248,13 +237,6 @@ export default function CustomerHeader({ hideProfile = false, hideAnnouncement =
                   {cat.label}
                 </Link>
               ))}
-              <Link
-                to={ROUTES.ADMIN.DASHBOARD}
-                style={{ padding: '0.75rem 0.5rem', color: 'var(--color-primary)', fontWeight: 700 }}
-                onClick={() => setDrawerOpen(false)}
-              >
-                Admin Console
-              </Link>
             </div>
           </div>
         </div>
