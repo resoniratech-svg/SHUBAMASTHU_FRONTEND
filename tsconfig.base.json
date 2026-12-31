@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shubamasthu/api-client": [
+        "packages/api-client/src/index.ts"
+      ],
+      "@shubamasthu/types": [
+        "packages/types/src/index.ts"
+      ],
+      "@shubamasthu/validation": [
+        "packages/validation/src/index.ts"
+      ],
+      "@shubamasthu/business-logic": [
+        "packages/business-logic/src/index.ts"
+      ],
+      "@shubamasthu/design-tokens": [
+        "packages/design-tokens/src/index.ts"
+      ],
+      "@shubamasthu/utils": [
+        "packages/utils/src/index.ts"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".expo"
+  ]
+}

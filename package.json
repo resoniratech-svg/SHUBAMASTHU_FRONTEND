@@ -1,0 +1,36 @@
+{
+  "name": "shubamasthu-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SHUBAMASTHU Frontend monorepo (Web storefront + Admin dashboard + Expo mobile app + Shared packages)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "check:workspace": "node scripts/check-workspace.js",
+    "dev:web": "npm run dev --workspace=@shubamasthu/web",
+    "build:web": "npm run build --workspace=@shubamasthu/web",
+    "preview:web": "npm run preview --workspace=@shubamasthu/web",
+    "dev:mobile": "npm run start --workspace=@shubamasthu/mobile",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

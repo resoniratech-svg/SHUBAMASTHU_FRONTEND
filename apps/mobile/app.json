@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "SHUBAMASTHU",
+    "slug": "shubamasthu-mobile",
+    "scheme": "shubamasthu",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shubamasthu.app"
+    },
+    "android": {
+      "package": "com.shubamasthu.app"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

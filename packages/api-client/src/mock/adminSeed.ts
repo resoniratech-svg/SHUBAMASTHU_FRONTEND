@@ -1,0 +1,248 @@
+import type { Address, DeliveryStaff, Order, Payment, User } from '@shubamasthu/types';
+
+export const DEMO_USERS: User[] = [
+  {
+    id: 'usr-cust-1',
+    name: 'Ananya Rao',
+    email: 'customer@shubamasthu.in',
+    phone: '+91 98450 12345',
+    role: 'customer',
+    isVerified: true,
+    createdAt: '2026-08-12T09:00:00Z',
+  },
+  {
+    id: 'usr-cust-2',
+    name: 'Rohan Kulkarni',
+    email: 'rohan.k@example.in',
+    phone: '+91 98201 76543',
+    role: 'customer',
+    isVerified: true,
+    createdAt: '2026-09-05T11:30:00Z',
+  },
+  {
+    id: 'usr-admin-1',
+    name: 'Priya Subramanian',
+    email: 'admin@shubamasthu.in',
+    phone: '+91 99000 00001',
+    role: 'admin',
+    isVerified: true,
+    createdAt: '2026-01-10T08:00:00Z',
+  },
+];
+
+export const DEMO_ADDRESSES: Address[] = [
+  {
+    id: 'addr-1',
+    fullName: 'Ananya Rao',
+    phone: '9845012345',
+    line1: 'Flat 402, Sandstone Residency, Indiranagar',
+    line2: 'Near 100 Feet Road',
+    city: 'Bengaluru',
+    state: 'Karnataka',
+    postalCode: '560038',
+    country: 'India',
+    label: 'home',
+    isDefault: true,
+  },
+  {
+    id: 'addr-2',
+    fullName: 'Ananya Rao',
+    phone: '9845012345',
+    line1: 'Tower B, Level 6, Jubilee Enclave',
+    city: 'Hyderabad',
+    state: 'Telangana',
+    postalCode: '500081',
+    country: 'India',
+    label: 'work',
+    isDefault: false,
+  },
+];
+
+export const DEMO_ORDERS: Order[] = [
+  {
+    id: 'ord-9001',
+    orderNumber: 'SHB-2026-9001',
+    userId: 'usr-cust-1',
+    items: [
+      {
+        productId: 'prod-101',
+        name: 'Kanchipuram Heritage Zari Silk Saree',
+        imageUrl: '/images/prod-women-saree.jpg',
+        unitPrice: 5499,
+        quantity: 1,
+        lineTotal: 5499,
+      },
+    ],
+    shippingAddress: DEMO_ADDRESSES[0],
+    status: 'shipped',
+    paymentId: 'pay-5001',
+    couponCode: 'FESTIVE500',
+    subtotal: 5499,
+    discount: 500,
+    shippingFee: 0,
+    tax: 250,
+    total: 5249,
+    createdAt: '2026-12-26T10:15:00Z',
+    updatedAt: '2026-12-28T16:40:00Z',
+  },
+  {
+    id: 'ord-9002',
+    orderNumber: 'SHB-2026-9002',
+    userId: 'usr-cust-2',
+    items: [
+      {
+        productId: 'prod-103',
+        name: 'Ivory Woven Linen Bandhgala Kurta Set',
+        imageUrl: '/images/prod-men-kurta.jpg',
+        unitPrice: 3299,
+        quantity: 1,
+        lineTotal: 3299,
+      },
+      {
+        productId: 'prod-105',
+        name: 'Handblock Ivory Cotton Relaxed Tunic',
+        imageUrl: '/images/prod-women-western.jpg',
+        unitPrice: 1599,
+        quantity: 1,
+        lineTotal: 1599,
+      },
+    ],
+    shippingAddress: DEMO_ADDRESSES[1],
+    status: 'processing',
+    paymentId: 'pay-5002',
+    subtotal: 4898,
+    discount: 0,
+    shippingFee: 0,
+    tax: 244.9,
+    total: 5142.9,
+    createdAt: '2026-12-29T14:20:00Z',
+  },
+  {
+    id: 'ord-9003',
+    orderNumber: 'SHB-2026-9003',
+    userId: 'usr-cust-1',
+    items: [
+      {
+        productId: 'prod-102',
+        name: 'Terracotta Pure Linen Midi Dress',
+        imageUrl: '/images/prod-women-western.jpg',
+        unitPrice: 2699,
+        quantity: 1,
+        lineTotal: 2699,
+      },
+    ],
+    shippingAddress: DEMO_ADDRESSES[0],
+    status: 'delivered',
+    paymentId: 'pay-5003',
+    subtotal: 2699,
+    discount: 0,
+    shippingFee: 0,
+    tax: 134.95,
+    total: 2833.95,
+    createdAt: '2026-12-10T09:05:00Z',
+    updatedAt: '2026-12-14T15:10:00Z',
+  },
+];
+
+export const DEMO_PAYMENTS: Payment[] = [
+  {
+    id: 'pay-5001',
+    orderId: 'ord-9001',
+    amount: 5249,
+    currency: 'INR',
+    method: 'upi',
+    status: 'paid',
+    transactionRef: 'DEMO-UPI-984312',
+    paidAt: '2026-12-26T10:16:00Z',
+    createdAt: '2026-12-26T10:15:00Z',
+  },
+  {
+    id: 'pay-5002',
+    orderId: 'ord-9002',
+    amount: 5142.9,
+    currency: 'INR',
+    method: 'card',
+    status: 'paid',
+    transactionRef: 'DEMO-CARD-771904',
+    paidAt: '2026-12-29T14:22:00Z',
+    createdAt: '2026-12-29T14:20:00Z',
+  },
+  {
+    id: 'pay-5003',
+    orderId: 'ord-9003',
+    amount: 2833.95,
+    currency: 'INR',
+    method: 'net_banking',
+    status: 'paid',
+    transactionRef: 'DEMO-NB-441092',
+    paidAt: '2026-12-10T09:07:00Z',
+    createdAt: '2026-12-10T09:05:00Z',
+  },
+];
+
+export const DEMO_DELIVERY_STAFF: DeliveryStaff[] = [
+  {
+    id: 'drv-1',
+    name: 'Karthik Nair',
+    phone: '+91 98801 44551',
+    vehicleNumber: 'KA-03-MN-2241',
+    isAvailable: true,
+  },
+  {
+    id: 'drv-2',
+    name: 'Vikram Deshmukh',
+    phone: '+91 98230 11229',
+    vehicleNumber: 'MH-12-QP-8840',
+    isAvailable: true,
+  },
+  {
+    id: 'drv-3',
+    name: 'Arjun Reddy',
+    phone: '+91 97011 90876',
+    vehicleNumber: 'TS-09-EF-3318',
+    isAvailable: false,
+  },
+];
+
+export const DEMO_AUDIT_LOGS = [
+  {
+    id: 'log-1',
+    actor: 'Priya Subramanian',
+    action: 'Updated order status',
+    target: 'SHB-2026-9001 → shipped',
+    timestamp: '2026-12-28T16:40:00Z',
+  },
+  {
+    id: 'log-2',
+    actor: 'Priya Subramanian',
+    action: 'Adjusted inventory',
+    target: 'SHB-M-NJ-017 (-2 units)',
+    timestamp: '2026-12-27T11:20:00Z',
+  },
+  {
+    id: 'log-3',
+    actor: 'Priya Subramanian',
+    action: 'Published banner',
+    target: 'New Season Edit 2026',
+    timestamp: '2026-12-25T09:00:00Z',
+  },
+];
+
+export const DEMO_NOTIFICATIONS = [
+  {
+    id: 'notif-1',
+    title: 'Order SHB-2026-9001 has shipped',
+    message: 'Your Kanchipuram Heritage Zari Silk Saree is on the way. Expected delivery in 2–3 days.',
+    type: 'order',
+    read: false,
+    createdAt: '2026-12-28T16:41:00Z',
+  },
+  {
+    id: 'notif-2',
+    title: 'New Season Edit: Extra 20% Off',
+    message: 'Use code SHUBH20 on orders above ₹2,499 across ethnic and linen styles.',
+    type: 'promo',
+    read: false,
+    createdAt: '2026-12-26T08:00:00Z',
+  },
+];

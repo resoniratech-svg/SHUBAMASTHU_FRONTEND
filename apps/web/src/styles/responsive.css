@@ -1,0 +1,380 @@
+/* =========================================================================
+   SHUBAMASTHU Responsive Rules (320px -> 1440px+)
+   ========================================================================= */
+
+@media (max-width: 1320px) {
+  .desktop-nav {
+    margin-left: 0.25rem;
+  }
+
+  .desktop-nav .nav-trigger {
+    padding: 0 0.42rem;
+    font-size: 0.72rem;
+  }
+
+  .header-search {
+    max-width: 220px;
+  }
+
+  .header-action-btn {
+    min-width: 44px;
+    padding: 0.3rem;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .myntra-catalog-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1120px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-menu-trigger {
+    display: inline-flex;
+  }
+
+  .header-search {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 960px) {
+
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-sidebar,
+  .myntra-cat-sidebar {
+    display: none;
+  }
+
+  .myntra-cat-layout,
+  .myntra-cat-seo-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .myntra-catalog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mobile-filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .pdp-grid,
+  .myntra-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .pdp-info-panel,
+  .myntra-pdp-info {
+    position: static;
+  }
+
+  .bag-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .myntra-account-grid,
+  .myntra-help-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .myntra-account-sidebar,
+  .myntra-help-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #eaeaec;
+    min-height: auto;
+    padding: 12px 0;
+  }
+
+  .myntra-help-postal {
+    padding-top: 16px;
+  }
+
+  .myntra-account-content,
+  .myntra-help-content {
+    padding: 20px 0 0;
+  }
+
+  .myntra-help-orders-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .myntra-help-topics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .myntra-od-summary-head {
+    grid-template-columns: 1fr;
+  }
+
+  .myntra-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .myntra-wishlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .myntra-bag-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .myntra-bag-left {
+    padding-right: 0;
+    border-right: none;
+  }
+
+  .myntra-bag-right {
+    padding-left: 0;
+    border-top: 1px solid #eaeaec;
+    padding-top: 20px;
+  }
+
+  .summary-card {
+    position: static;
+  }
+
+  .account-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    display: none;
+  }
+
+  .admin-mobile-toggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 0.85rem;
+  }
+
+  .site-header-inner {
+    flex-wrap: wrap;
+    min-height: 60px;
+    padding: 0.45rem 0;
+    gap: 0.5rem;
+  }
+
+  .header-search {
+    order: 3;
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .header-actions {
+    height: auto;
+    align-items: center;
+  }
+
+  .header-action-btn span.action-label {
+    display: none;
+  }
+
+  .header-action-btn {
+    min-width: 40px;
+    height: 40px;
+    padding: 0.3rem;
+  }
+
+  .profile-dropdown {
+    right: 0;
+    width: min(288px, calc(100vw - 24px));
+  }
+
+  .auth-page-main {
+    padding: 16px 12px 24px;
+  }
+
+  .auth-page-card {
+    min-height: auto;
+  }
+
+  .myntra-login-body {
+    padding: 28px 22px 24px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .product-grid,
+  .myntra-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .editorial-grid,
+  .budget-grid,
+  .trust-grid,
+  .form-grid-2,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-gallery,
+  .pdp-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-thumbs {
+    flex-direction: row;
+    order: 2;
+    overflow-x: auto;
+  }
+
+  .pdp-thumb {
+    width: 64px;
+    flex-shrink: 0;
+  }
+
+  .pdp-mobile-sticky-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 58px;
+    z-index: 35;
+    padding: 0.65rem 0.85rem;
+    background: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sticky);
+    gap: 0.65rem;
+  }
+
+  .product-quick-bar {
+    display: none;
+  }
+
+  .myntra-wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .myntra-overview-grid,
+  .myntra-credit-benefits,
+  .myntra-coupons-grid,
+  .myntra-del-split-grid,
+  .myntra-del-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .myntra-del-split-col:first-child {
+    border-right: none;
+    border-bottom: 1px solid #f0f0f2;
+  }
+
+  .myntra-del-body {
+    padding: 20px 18px 24px;
+  }
+
+  .myntra-overview-profile {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .myntra-edit-profile-btn {
+    margin-left: 0;
+  }
+
+  .checkout-stepper-line {
+    width: 24px;
+    margin: 0 6px;
+  }
+
+  .checkout-secure-badge span {
+    display: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 58px;
+    background: var(--color-white);
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sticky);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 40;
+  }
+
+  .mobile-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .mobile-nav a.active {
+    color: var(--color-primary);
+  }
+
+  .site-main {
+    padding-bottom: 5.5rem;
+  }
+
+  .hero-nav-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero-scrim .container {
+    padding-left: 3.25rem;
+    padding-right: 3.25rem;
+  }
+
+  .admin-main {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-link {
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+  }
+}
