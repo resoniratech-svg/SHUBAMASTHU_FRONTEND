@@ -53,3 +53,4 @@ npm run dev:mobile
 
 See [`docs/frontend-architecture.md`](docs/frontend-architecture.md) for more details.
 # SHUBAMASTHU_FRONTEND
+# SHUBAMASTHU_FRONTEND
